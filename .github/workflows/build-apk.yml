@@ -18,7 +18,7 @@ jobs:
       - name: Installer Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: 'stable'
+          flutter-version: '3.35.7'
           channel: 'stable'
 
       - name: Décompresser le projet Flutter
