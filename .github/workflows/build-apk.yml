@@ -1,0 +1,44 @@
+name: Build Foot Predict APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Télécharger le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 'stable'
+          channel: 'stable'
+
+      - name: Décompresser le projet Flutter
+        run: |
+          mkdir app
+          unzip -q foot_predict_flutter.zip -d app
+
+      - name: Générer les fichiers Android
+        working-directory: app
+        run: |
+          flutter create .
+          flutter pub get
+
+      - name: Construire l'APK
+        working-directory: app
+        run: |
+          flutter build apk --release
+
+      - name: Télécharger l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: foot-predict-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
